@@ -1,5 +1,7 @@
 extends Node2D
 
+## Script para las escenas 2D de novela visual.
+
 @onready var character = %Character
 @onready var dialog_ui = %DialogUI
 @onready var fondo: TextureRect = $CanvasLayer/Fondo

@@ -1,5 +1,7 @@
 extends Node3D
 
+## Control de cámara en Main3D.
+
 @export var mouse_sensitivity: float = 0.003
 @onready var spring_arm_3d: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D

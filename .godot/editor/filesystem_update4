@@ -1,0 +1,14 @@
+res://Assets/3DModels/Tiles/nievetiles.tres
+res://Assets/3DModels/Tiles/decoracion.tres
+res://Scripts/inicio.gd
+res://Scripts/main_2d.gd
+res://Scripts/personaje.gd
+res://Scripts/player.gd
+res://Scenes/EjemploEscena3D.tscn
+res://Scripts/dialog_control.gd
+res://Scripts/game_manager.gd
+res://Scenes/main3d.tscn
+res://Scripts/camera_controller.gd
+res://Scripts/main_3d.gd
+res://Scripts/pausayajustes.gd
+res://Scenes/inicio.tscn

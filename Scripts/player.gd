@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+## Script para el personaje 3D.
+
 @export var camera_controller: Node3D
 @export var skin: Node3D
 @export var blend_speed = 15.0
@@ -13,7 +15,7 @@ var walk_val = 0.0
 enum {IDLE, WALK, RUN, JUMP}
 var currentAnimation = IDLE
 
-const SPEED = 10.0
+const SPEED = 5.0
 const JUMP_VELOCITY = 8.0
 
 #var mouse_sensitivity := 0.1

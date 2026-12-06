@@ -1,6 +1,8 @@
 class_name Character
 extends Node2D
 
+## Clase utilizada para diferenciar a los personajes en la novela visual.
+
 enum Name{
 	NARRADORA,
 	ALBA,

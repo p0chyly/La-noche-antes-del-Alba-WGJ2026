@@ -1,5 +1,7 @@
 extends Control
 
+## Script para los diáogos y opciones en Main2D de novela visual.
+
 const ChoiceButtonScene = preload("res://Scenes/opcion_1.tscn")
 signal choice_selected
 

@@ -1,5 +1,7 @@
 extends Node3D
 
+## Script para las escenas en 3D.
+
 @onready var player: CharacterBody3D = $Player
 @onready var pecari: CollisionShape3D = $Pecari/CollisionShape3D
 @onready var ciervo: CollisionShape3D = $Ciervo/CollisionShape3D
@@ -21,9 +23,9 @@ func _ready() -> void:
 		if has_node("Zorro"):
 			$Zorro.queue_free()
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("salir"):
-		get_tree().quit()
+# func _input(event: InputEvent) -> void:
+	# if event.is_action_pressed("salir"):
+		# get_tree().quit()
 	
 func _on_pecari_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:

@@ -1,5 +1,7 @@
 extends Node
 
+## Game Manager general del juego.
+
 var dialog_index : int = 0
 var flags : Dictionary = {}
 var dialog_lines : Array = []

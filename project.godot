@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="La noche antes del Alba"
-run/main_scene="uid://ka2aia18yweh"
+run/main_scene="uid://xbtohpajqt16"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/stretch_mode=3

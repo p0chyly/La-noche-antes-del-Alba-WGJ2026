@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ongjl8x31e8s"]
 
-[ext_resource type="Script" uid="uid://2qjent44tnfm" path="res://Scenes/main_3d.gd" id="1_3osc8"]
+[ext_resource type="Script" uid="uid://2qjent44tnfm" path="res://Scripts/main_3d.gd" id="1_3osc8"]
 [ext_resource type="PackedScene" uid="uid://dxulj0dmi21bh" path="res://Player3D/player.tscn" id="1_s3qmt"]
 [ext_resource type="MeshLibrary" uid="uid://bmg3lglsh13fc" path="res://Assets/3DModels/Tiles/decoracion.tres" id="4_e688o"]
 [ext_resource type="PackedScene" uid="uid://dgfm4k31yw7q2" path="res://Scenes/casita.tscn" id="4_kjbku"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cjtwk0h4plmap" path="res://Assets/3DModels/Fondos y decoracion/ParadaBondi/Parada bondi.glb" id="6_3osc8"]
 [ext_resource type="MeshLibrary" uid="uid://bggkb7pkks6d3" path="res://Assets/3DModels/Tiles/nievetiles.tres" id="6_nh568"]
 [ext_resource type="PackedScene" uid="uid://gs6xouhjept" path="res://Assets/3DModels/Fondos y decoracion/agua.tscn" id="7_nh568"]
+[ext_resource type="FontFile" uid="uid://uqwtm8g4fa4r" path="res://Assets/Fonts/AppleGaramond.ttf" id="9_idrat"]
+[ext_resource type="Script" uid="uid://dw31iwpab4r3b" path="res://Scripts/pausayajustes.gd" id="9_urbwf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s3qmt"]
 sky_top_color = Color(0.5911003, 0, 0.16532132, 1)
@@ -74,7 +76,7 @@ data = {
 [node name="Ruta" parent="." unique_id=1389226523 instance=ExtResource("5_7p81r")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -99.104, 1, 246.7363)
 
-[node name="Plane" parent="Ruta" index="0" unique_id=518455107]
+[node name="Plane" parent="Ruta" index="0" unique_id=230995493]
 lod_bias = 0.1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ruta/Plane" index="0" unique_id=306019908]
@@ -85,7 +87,7 @@ shape = SubResource("ConcavePolygonShape3D_idrat")
 [node name="Parada bondi" parent="." unique_id=2031863516 instance=ExtResource("6_3osc8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.73027, 1, 232.26666)
 
-[node name="Parada" parent="Parada bondi" index="0" unique_id=202113293]
+[node name="Parada" parent="Parada bondi" index="0" unique_id=438507131]
 lod_bias = 0.1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Parada bondi/Parada" index="0" unique_id=1593087086]
@@ -125,6 +127,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.75845, 0, 464.2838)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Lechuza" unique_id=1485344183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.877, 7.894, 16.376)
 shape = SubResource("BoxShape3D_c1rky")
+
+[node name="Control" type="Control" parent="." unique_id=1454909177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_urbwf")
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1166547987]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.89400005
+anchor_right = 1.0
+anchor_bottom = 0.053000003
+offset_left = 5.5198975
+offset_top = 6.0
+offset_right = -7.0
+offset_bottom = -4.2400017
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="Control/PanelContainer" unique_id=1784693536]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_idrat")
+theme_override_font_sizes/font_size = 40
+text = "Pausar (Esc)"
 
 [connection signal="body_entered" from="Pecari" to="." method="_on_pecari_body_entered"]
 [connection signal="body_entered" from="Ciervo" to="." method="_on_ciervo_body_entered"]
