@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://gs6xouhjept" path="res://Assets/3DModels/Fondos y decoracion/agua.tscn" id="7_nh568"]
 [ext_resource type="FontFile" uid="uid://uqwtm8g4fa4r" path="res://Assets/Fonts/AppleGaramond.ttf" id="9_idrat"]
 [ext_resource type="Script" uid="uid://dw31iwpab4r3b" path="res://Scripts/pausayajustes.gd" id="9_urbwf"]
+[ext_resource type="PackedScene" uid="uid://de5tjvx68n75l" path="res://Scenes/ContainerPausa.tscn" id="10_jfj2w"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s3qmt"]
 sky_top_color = Color(0.5911003, 0, 0.16532132, 1)
@@ -135,9 +136,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("9_urbwf")
 
-[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1166547987]
+[node name="LabelPausa" type="PanelContainer" parent="Control" unique_id=1166547987]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.89400005
@@ -149,12 +149,19 @@ offset_right = -7.0
 offset_bottom = -4.2400017
 grow_horizontal = 0
 
-[node name="Label" type="Label" parent="Control/PanelContainer" unique_id=1784693536]
+[node name="Label" type="Label" parent="Control/LabelPausa" unique_id=1784693536]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("9_idrat")
 theme_override_font_sizes/font_size = 40
 text = "Pausar (Esc)"
+
+[node name="ContainerPausa" parent="Control" unique_id=649705680 instance=ExtResource("10_jfj2w")]
+layout_mode = 1
+
+[node name="NodoPausa" type="Node" parent="." unique_id=424567644]
+process_mode = 2
+script = ExtResource("9_urbwf")
 
 [connection signal="body_entered" from="Pecari" to="." method="_on_pecari_body_entered"]
 [connection signal="body_entered" from="Ciervo" to="." method="_on_ciervo_body_entered"]

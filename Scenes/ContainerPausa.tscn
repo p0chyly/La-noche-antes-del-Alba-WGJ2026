@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://de5tjvx68n75l"]
+
+[ext_resource type="FontFile" uid="uid://d6wnxbqwuu74" path="res://Assets/Fonts/MetalGothic-DemoVersion-Regular.ttf" id="1_8v7oj"]
+[ext_resource type="FontFile" uid="uid://b3xu8bxe1adc5" path="res://Assets/Fonts/Times New Normal Regular.ttf" id="2_wij1r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u05qf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.49803922)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uedx2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.00013033328, 0.00013033328, 0.00013033328, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w0q1r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7251g"]
+bg_color = Color(1, 1, 1, 0.23529412)
+
+[node name="ContainerPausa" type="PanelContainer" unique_id=649705680]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u05qf")
+
+[node name="MenuPausa" type="PanelContainer" parent="." unique_id=903729137]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_uedx2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPausa" unique_id=990616932]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuPausa/VBoxContainer" unique_id=420828382]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+
+[node name="Label" type="Label" parent="MenuPausa/VBoxContainer/MarginContainer" unique_id=2133349439]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8v7oj")
+theme_override_font_sizes/font_size = 90
+text = "Juego pausado"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MenuPausa/VBoxContainer" unique_id=1227125727]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="MenuPausa/VBoxContainer/MarginContainer2" unique_id=319081313]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wij1r")
+theme_override_font_sizes/font_size = 25
+text = "Ajustes de sonido"
+horizontal_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="MenuPausa/VBoxContainer" unique_id=541213616]
+layout_mode = 2
+theme_override_constants/margin_bottom = 20
+
+[node name="MenuPrincipal" type="Button" parent="MenuPausa/VBoxContainer/MarginContainer3" unique_id=686081836]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.86, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_fonts/font = ExtResource("1_8v7oj")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_w0q1r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7251g")
+text = "Menú principal"
+
+[node name="MarginContainer4" type="MarginContainer" parent="MenuPausa/VBoxContainer" unique_id=1147480974]
+layout_mode = 2
+theme_override_constants/margin_bottom = 30
+
+[node name="Reanudar" type="Button" parent="MenuPausa/VBoxContainer/MarginContainer4" unique_id=310364998]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.86, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_fonts/font = ExtResource("1_8v7oj")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_w0q1r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7251g")
+text = "Reanudar"

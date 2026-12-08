@@ -7,8 +7,11 @@ extends Node3D
 @onready var ciervo: CollisionShape3D = $Ciervo/CollisionShape3D
 @onready var zorro: CollisionShape3D = $Zorro/CollisionShape3D
 @onready var lechuza: CollisionShape3D = $Lechuza/CollisionShape3D
+@onready var container_pausa: PanelContainer = $Control/ContainerPausa
 
 func _ready() -> void:
+	container_pausa.visible = false
+	
 	if GameManager.position_saved:
 		global_position = GameManager.player_position_3d
 		global_rotation = GameManager.player_rotation_3d
@@ -22,8 +25,14 @@ func _ready() -> void:
 	if "EventoZorro" in GameManager.completedAnchorEvents:
 		if has_node("Zorro"):
 			$Zorro.queue_free()
+		
+func _process(delta: float) -> void:
+	if container_pausa.visible:
+		container_pausa.visible = false
 
-# func _input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pausar"):
+		pausar_juego()
 	# if event.is_action_pressed("salir"):
 		# get_tree().quit()
 	
@@ -71,3 +80,8 @@ func _on_lechuza_body_entered(body: Node3D) -> void:
 		if has_node("Lechuza"):
 			$Lechuza.queue_free()
 		get_tree().change_scene_to_file.call_deferred("res://Scenes/main2d.tscn")
+	
+func pausar_juego():
+	container_pausa.visible = true
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
